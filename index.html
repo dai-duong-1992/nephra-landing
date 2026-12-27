@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071a15">
+  <meta name="description" content="NEPHRA — một ấn phẩm giáo dục sức khỏe thận: hiểu điều thận làm, đọc chỉ số của bạn và chuẩn bị câu hỏi cho bác sĩ.">
+  <title>NEPHRA — Hiểu thận. Trước khi triệu chứng lên tiếng.</title>
+  <link rel="preload" href="./assets/hero-kidney.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua phần mở đầu</a>
+
+  <div class="preloader" data-preloader aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__brand">NEPHRA</div>
+      <div class="preloader__note">Sức khỏe thận, kể có chủ đích</div>
+      <div class="preloader__track"><span class="preloader__bar" data-preloader-bar></span></div>
+      <div class="preloader__count">00</div>
+    </div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+
+  <header class="site-header" data-header>
+    <a class="brand" href="#top" aria-label="NEPHRA — về đầu trang">
+      <span class="brand__mark" aria-hidden="true">N</span>
+      <span class="brand__name">NEPHRA</span>
+    </a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a href="#hanh-trinh">Hành trình</a>
+      <a href="#dieu-than">Thận làm gì</a>
+      <a href="#tin-hieu">Tín hiệu</a>
+      <a href="#chi-so">Chỉ số</a>
+    </nav>
+    <a class="header-cta" href="#danh-gia">Kiểm tra nguy cơ <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" data-parallax-section aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <img src="./assets/hero-kidney.webp" width="2688" height="1520" alt="" data-parallax-layer data-speed="-0.13" fetchpriority="high">
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="eyebrow hero__eyebrow"><span>01</span> Sức khỏe thận, kể có chủ đích</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="line"><span>Hiểu thận.</span></span>
+          <span class="line"><span>Trước khi</span></span>
+          <span class="line"><span><em>triệu chứng</em></span></span>
+          <span class="line"><span>lên tiếng.</span></span>
+        </h1>
+        <p class="hero__lede">Một cách nhìn bình tĩnh, rõ ràng về sức khỏe thận — từ những chỉ số rất nhỏ đến những quyết định lớn hơn mỗi ngày.</p>
+        <div class="hero__actions">
+          <a class="button button--gold" href="#danh-gia">Kiểm tra nguy cơ <span aria-hidden="true">↘</span></a>
+          <a class="text-link text-link--light" href="#hanh-trinh">Bắt đầu hành trình <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero__footer">
+        <div class="hero__footer-note">
+          <span class="rule"></span>
+          <span>Kidney health, translated.</span>
+        </div>
+        <a class="scroll-cue" href="#hanh-trinh" aria-label="Cuộn xuống phần hành trình">
+          <span>Cuộn để bắt đầu</span>
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+        </a>
+        <span class="hero__footer-meta">Giáo dục sức khỏe · Không thay thế chẩn đoán y khoa</span>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>eGFR</span><i>✦</i><span>ACR</span><i>✦</i><span>Huyết áp</span><i>✦</i><span>Đường huyết</span><i>✦</i><span>Nước</span><i>✦</i><span>Giấc ngủ</span><i>✦</i><span>Thuốc</span><i>✦</i><span>Tầm soát</span><i>✦</i>
+        <span>eGFR</span><i>✦</i><span>ACR</span><i>✦</i><span>Huyết áp</span><i>✦</i><span>Đường huyết</span><i>✦</i><span>Nước</span><i>✦</i><span>Giấc ngủ</span><i>✦</i><span>Thuốc</span><i>✦</i><span>Tầm soát</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="intro section" id="hanh-trinh" aria-labelledby="intro-title">
+      <div class="section-grid">
+        <p class="section-kicker" data-reveal-item><span>02</span> Một cơ quan thầm lặng</p>
+        <div class="intro__copy">
+          <h2 class="display-xl" id="intro-title" data-reveal-item>Thận không gọi cứu.<br><em>Nó cứ làm việc.</em></h2>
+          <p class="lede" data-split-reveal>Mỗi ngày, hai quả thận lặng lẽ lọc, cân bằng và điều phối gần như toàn bộ môi trường bên trong cơ thể. Chúng hiếm khi phàn nàn — và đó chính là lý do ta cần học cách lắng nghe sớm hơn.</p>
+          <div class="intro__lower">
+            <p class="body-copy" data-reveal-item>Bệnh thận mạn có thể tiến triển trong nhiều năm mà không gây đau. Một xét nghiệm máu, một mẫu nước tiểu và một cuộc trò chuyện đúng lúc có thể thay đổi quỹ thời gian chăm sóc.</p>
+            <a class="text-link" href="#dieu-than" data-reveal-item>Điều thận làm mỗi ngày <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="stat-row" aria-label="Vài con số về thận">
+        <div class="stat" data-reveal-item>
+          <span class="stat__number">180<span>L</span></span>
+          <span class="stat__label">dịch được lọc mỗi ngày, ước tính</span>
+        </div>
+        <div class="stat" data-reveal-item>
+          <span class="stat__number">1<span>M</span></span>
+          <span class="stat__label">nephron trong mỗi quả thận</span>
+        </div>
+        <div class="stat" data-reveal-item>
+          <span class="stat__number">24<span>/7</span></span>
+          <span class="stat__label">nhịp làm việc không nghỉ</span>
+        </div>
+      </div>
+      <p class="footnote">* Các con số mang tính minh họa giáo dục, có thể khác nhau giữa các nguồn y văn.</p>
+    </section>
+
+    <section class="work section-dark" id="dieu-than" aria-labelledby="work-title">
+      <div class="work__head">
+        <div>
+          <p class="section-kicker light" data-reveal-item><span>03</span> Điều thận làm</p>
+          <h2 class="display-lg" id="work-title" data-reveal-item>Mỗi nhịp đập.<br><em>Một lần lọc.</em></h2>
+        </div>
+        <p class="body-copy body-copy--light work__intro" data-reveal-item>Thận không chỉ là “bộ lọc”. Đó là một phần của hệ điều hành nội môi — lặng lẽ giữ cho máu, nước và huyết áp nằm trong vùng an toàn.</p>
+      </div>
+
+      <div class="work__layout">
+        <div class="work__stack" data-sticky-stack>
+          <article class="work-card" data-stack-card>
+            <div class="work-card__top"><span>01 / 03</span><span>Lọc</span></div>
+            <div class="work-card__body">
+              <h3>Lọc sạch,<br><em>mà không ồn ào.</em></h3>
+              <p>Khoảng một phần năm lượng máu được bơm mỗi phút đi qua thận. Chất cặn ở lại để thải ra; những gì cơ thể cần được giữ lại.</p>
+            </div>
+            <div class="work-card__media"><img src="./assets/nephron-abstract.webp" width="1024" height="688" alt="" loading="lazy"></div>
+          </article>
+          <article class="work-card work-card--paper" data-stack-card>
+            <div class="work-card__top"><span>02 / 03</span><span>Cân bằng</span></div>
+            <div class="work-card__body">
+              <h3>Một biên độ<br><em>rất hẹp.</em></h3>
+              <p>Nước, natri, kali và pH được giữ trong một vùng rất nhỏ. Khi thận suy yếu, cơ thể mất dần khả năng tự bù trừ.</p>
+            </div>
+            <div class="work-card__metric"><span>Na⁺</span><span>K⁺</span><span>H₂O</span><span>pH</span></div>
+          </article>
+          <article class="work-card work-card--gold" data-stack-card>
+            <div class="work-card__top"><span>03 / 03</span><span>Điều phối</span></div>
+            <div class="work-card__body">
+              <h3>Từ huyết áp<br><em>đến máu.</em></h3>
+              <p>Thận tham gia điều hòa huyết áp, tạo tín hiệu cho tủy xương tạo máu và kích hoạt vitamin D. Một cơ quan, nhiều vai trò.</p>
+            </div>
+            <div class="work-card__quote">“Một cơ quan,<br>nhiều vai trò.”</div>
+          </article>
+        </div>
+        <aside class="work__aside" data-reveal-item>
+          <div class="aside__line"></div>
+          <p>Ba việc này diễn ra mỗi ngày, mỗi giờ — không cần ta nhắc. Điều duy nhất ta có thể làm là đừng đợi đến khi chúng không còn đủ sức.</p>
+          <a class="text-link text-link--light" href="#tin-hieu">Xem những tín hiệu <span aria-hidden="true">↓</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="quiet" id="tin-hieu" data-progress-scene aria-labelledby="quiet-title">
+      <div class="quiet__sticky">
+        <div class="quiet__bg" data-progress-media aria-hidden="true"><img src="./assets/nephron-abstract.webp" width="1024" height="688" alt="" loading="lazy"></div>
+        <div class="quiet__scrim" aria-hidden="true"></div>
+        <div class="quiet__content">
+          <p class="section-kicker light" data-progress-copy><span>04</span> Dấu hiệu</p>
+          <h2 class="display-xl" id="quiet-title">Không phải lúc nào cũng <em>có triệu chứng.</em></h2>
+          <div class="quiet__columns">
+            <p class="lede lede--light" data-progress-copy>Bệnh thận mạn thường tiến triển âm thầm. Đôi khi chỉ có một chỉ số xét nghiệm thay đổi — trước khi cơ thể kịp lên tiếng.</p>
+            <div class="quiet__signals" data-progress-copy>
+              <p class="signals-title">Đừng bỏ qua nếu bạn có:</p>
+              <ul>
+                <li>Đái tháo đường hoặc tăng huyết áp</li>
+                <li>Tiền sử gia đình có bệnh thận</li>
+                <li>eGFR giảm hoặc ACR tăng</li>
+                <li>Dùng thuốc giảm đau kéo dài</li>
+              </ul>
+            </div>
+          </div>
+          <a class="text-link text-link--light" href="#chi-so" data-progress-copy>Đọc bốn chỉ số cần biết <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="indicators section" id="chi-so" aria-labelledby="indicators-title">
+      <div class="section-grid">
+        <p class="section-kicker" data-reveal-item><span>05</span> Bốn chỉ số</p>
+        <div class="indicators__head">
+          <h2 class="display-xl" id="indicators-title" data-reveal-item>Đọc chỉ số,<br><em>đừng đoán.</em></h2>
+          <p class="body-copy" data-reveal-item>Một bức tranh sức khỏe thận được dệt từ nhiều mảnh nhỏ. Bốn chỉ dấu dưới đây là nơi một cuộc trò chuyện với bác sĩ có thể bắt đầu.</p>
+        </div>
+      </div>
+      <div class="indicator-grid">
+        <article class="indicator-card" data-reveal-item>
+          <div class="indicator-card__top"><span>01</span><span>Lọc máu</span></div>
+          <h3>eGFR</h3>
+          <p>Độ lọc cầu thận ước tính. Một con số cho biết thận đang lọc được bao nhiêu — và xu hướng theo thời gian thường quan trọng hơn một lần xét nghiệm đơn lẻ.</p>
+          <span class="indicator-card__tag">Xét nghiệm máu</span>
+        </article>
+        <article class="indicator-card indicator-card--tinted" data-reveal-item>
+          <div class="indicator-card__top"><span>02</span><span>Dấu hiệu sớm</span></div>
+          <h3>ACR</h3>
+          <p>Tỷ lệ albumin trên creatinine trong nước tiểu. Đây là một tín hiệu sớm cho thấy màng lọc đang “để rò” những gì lẽ ra không nên đi qua.</p>
+          <span class="indicator-card__tag">Xét nghiệm nước tiểu</span>
+        </article>
+        <article class="indicator-card" data-reveal-item>
+          <div class="indicator-card__top"><span>03</span><span>Áp lực</span></div>
+          <h3>Huyết áp</h3>
+          <p>Huyết áp và thận là hai chiều của một câu chuyện: huyết áp cao làm tổn thương mạch thận, còn thận suy có thể đẩy huyết áp lên.</p>
+          <span class="indicator-card__tag">Theo dõi tại nhà</span>
+        </article>
+        <article class="indicator-card indicator-card--gold" data-reveal-item>
+          <div class="indicator-card__top"><span>04</span><span>Chuyển hóa</span></div>
+          <h3>Đường huyết</h3>
+          <p>Kiểm soát đường huyết tốt giúp giảm áp lực dài hạn lên các mạch máu nhỏ trong thận. Với người đái tháo đường, đây là ưu tiên đồng hành.</p>
+          <span class="indicator-card__tag">HbA1c & glucose</span>
+        </article>
+      </div>
+      <p class="footnote">Ngưỡng và cách diễn giải khác nhau theo độ tuổi, bệnh nền và phòng xét nghiệm. Bác sĩ là người đặt các con số vào đúng bối cảnh của bạn.</p>
+    </section>
+
+    <section class="ritual section-light" id="thoi-quen" data-parallax-section aria-labelledby="ritual-title">
+      <div class="ritual__grid">
+        <div class="ritual__copy">
+          <p class="section-kicker" data-reveal-item><span>06</span> Thói quen</p>
+          <h2 class="display-lg" id="ritual-title" data-reveal-item>Chăm thận không bắt đầu bằng<br><em>một lời hứa lớn.</em></h2>
+          <p class="lede" data-split-reveal>Nó bắt đầu bằng những thứ nhỏ, lặp lại đủ lâu: một ly nước, một bữa ăn bớt muối, một lần đo huyết áp, một câu hỏi.</p>
+          <div class="ritual__list" data-reveal-item>
+            <div><span>01</span><p>Uống nước theo nhu cầu — không “thải độc” bằng nước.</p></div>
+            <div><span>02</span><p>Giữ huyết áp và đường huyết trong vùng mục tiêu cùng bác sĩ.</p></div>
+            <div><span>03</span><p>Không tự dùng thuốc giảm đau kéo dài; hỏi trước khi bổ sung thảo dược.</p></div>
+          </div>
+          <p class="body-copy" data-reveal-item>Nếu bạn đã có bệnh thận, lượng nước, kali và các thực phẩm cần hạn chế phải được cá nhân hóa theo chỉ định — đừng áp dụng máy móc lời khuyên đại chúng.</p>
+        </div>
+        <figure class="ritual__media" data-reveal-item>
+          <div class="media-mask"><img src="./assets/ritual-water.webp" width="1168" height="880" alt="Ly nước trong, vải lanh và trái cây trên bàn đá xanh trong ánh sáng buổi sớm" data-parallax-layer data-speed="-0.08" loading="lazy"></div>
+          <figcaption>Một khởi đầu nhỏ, lặp lại mỗi ngày.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="assessment" id="danh-gia" aria-labelledby="assessment-title">
+      <div class="assessment__grid">
+        <div class="assessment__copy">
+          <p class="section-kicker light" data-reveal-item><span>07</span> Bản đồ ưu tiên</p>
+          <h2 class="display-xl" id="assessment-title" data-reveal-item>Một bức tranh rõ hơn,<br><em>trong 60 giây.</em></h2>
+          <p class="lede lede--light" data-split-reveal>Không phải chẩn đoán. Đây là cách sắp xếp vài thông tin quen thuộc để bạn biết điều gì nên hỏi bác sĩ tiếp theo.</p>
+          <div class="assessment__note" data-reveal-item>
+            <span class="note-mark">i</span>
+            <p>Điểm ưu tiên dưới đây là thang giáo dục đơn giản, <strong>không phải công thức KFRE</strong> và không thay thế đánh giá y khoa. Đừng dùng nó để tự chẩn đoán hay tự kê đơn.</p>
+          </div>
+        </div>
+
+        <div class="risk-panel" data-reveal-item>
+          <form class="risk-form" id="riskForm" novalidate>
+            <div class="risk-form__row risk-form__row--split">
+              <label class="field">
+                <span class="field__label">Tuổi <output id="ageOut" for="age">58</output></span>
+                <input id="age" name="age" type="range" min="18" max="90" value="58" step="1">
+                <span class="field__range"><i>18</i><i>90</i></span>
+              </label>
+              <label class="field">
+                <span class="field__label">Huyết áp tâm thu <output id="sbpOut" for="sbp">128</output><small>mmHg</small></span>
+                <input id="sbp" name="sbp" type="range" min="90" max="180" value="128" step="1">
+                <span class="field__range"><i>90</i><i>180</i></span>
+              </label>
+            </div>
+            <label class="field">
+              <span class="field__label"><span class="case">eGFR</span> <output id="egfrOut" for="egfr">72</output><small>mL/phút/1,73m²</small></span>
+              <input id="egfr" name="egfr" type="range" min="15" max="120" value="72" step="1">
+              <span class="field__range"><i>15</i><i>120</i></span>
+            </label>
+            <label class="field">
+              <span class="field__label">ACR <output id="acrOut" for="acr">12</output><small>mg/mmol</small></span>
+              <input id="acr" name="acr" type="range" min="0" max="300" value="12" step="1">
+              <span class="field__range"><i>0</i><i>300</i></span>
+            </label>
+          </form>
+
+          <div class="risk-result" id="riskResult" role="status" aria-live="polite" data-level="medium">
+            <div class="risk-ring" aria-hidden="true"><span></span></div>
+            <div class="risk-result__copy">
+              <span class="risk-result__eyebrow">Mức ưu tiên trao đổi</span>
+              <strong id="riskLabel">Trung bình</strong>
+              <p id="riskMessage">Có vài yếu tố nên theo dõi. Hãy hỏi bác sĩ về eGFR, ACR và huyết áp của bạn.</p>
+              <span class="risk-result__score">Điểm giáo dục <b id="riskScore">3</b>/10</span>
+            </div>
+          </div>
+          <div class="risk-panel__footer">
+            <span>Chỉ dùng để chuẩn bị câu hỏi.</span>
+            <button class="button button--line" type="button" id="riskReset">Đặt lại</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="questions" id="cau-hoi">
+        <div class="questions__head">
+          <p class="section-kicker light"><span>08</span> Mang theo đến phòng khám</p>
+          <h2 class="display-lg">Bốn câu hỏi<br><em>đáng để hỏi.</em></h2>
+        </div>
+        <ol class="questions__list">
+          <li><span>01</span><p>eGFR và ACR của tôi đang ở mức nào, so với lần trước?</p></li>
+          <li><span>02</span><p>Tôi có cần xét nghiệm nước tiểu định kỳ hoặc siêu âm thận không?</p></li>
+          <li><span>03</span><p>Thuốc, thực phẩm bổ sung hoặc thói quen nào tôi nên tránh?</p></li>
+          <li><span>04</span><p>Huyết áp và đường huyết mục tiêu của tôi là gì?</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer-parallax>
+    <div class="footer__marquee" aria-hidden="true">Đừng để thận phải lên tiếng.</div>
+    <div class="footer__content">
+      <div class="footer__brand">
+        <span class="brand__mark" aria-hidden="true">N</span>
+        <span class="brand__name">NEPHRA</span>
+        <p>Một ấn phẩm giáo dục sức khỏe thận, được thiết kế để mở ra cuộc trò chuyện — không phải để thay thế bác sĩ.</p>
+      </div>
+      <div class="footer__links">
+        <div>
+          <span class="footer__label">Khám phá</span>
+          <a href="#hanh-trinh">Hành trình</a>
+          <a href="#dieu-than">Điều thận làm</a>
+          <a href="#chi-so">Chỉ số</a>
+          <a href="#danh-gia">Kiểm tra nguy cơ</a>
+        </div>
+        <div>
+          <span class="footer__label">Đọc thêm</span>
+          <a href="https://www.kidneyfailurerisk.com/" target="_blank" rel="noopener">Kidney Failure Risk Equation ↗</a>
+          <a href="https://kdigo.org/" target="_blank" rel="noopener">KDIGO ↗</a>
+          <a href="https://www.kidney.org/" target="_blank" rel="noopener">National Kidney Foundation ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>NEPHRA — conceptual editorial landing page</span>
+      <span>Hình ảnh minh họa bằng AI · Nội dung chỉ mang tính giáo dục</span>
+    </div>
+  </footer>
+
+  <script src="./assets/vendor/gsap.min.js"></script>
+  <script src="./assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="./assets/vendor/lenis.min.js"></script>
+  <script src="./main.js"></script>
+  <script>
+    // Safety net: never leave the preloader covering the page if a vendor file fails.
+    window.setTimeout(function () {
+      var preloader = document.querySelector("[data-preloader]");
+      if (preloader) {
+        preloader.remove();
+        document.body.classList.remove("is-loading");
+      }
+    }, 5000);
+  </script>
+</body>
+</html>
