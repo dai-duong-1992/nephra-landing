@@ -43,7 +43,9 @@
   <main id="main">
     <section class="hero" id="top" data-parallax-section aria-labelledby="hero-title">
       <div class="hero__media" aria-hidden="true">
-        <img src="./assets/hero-kidney.webp" width="2688" height="1520" alt="" data-parallax-layer data-speed="-0.13" fetchpriority="high">
+        <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="./assets/hero-kidney.webp" width="1280" height="720" data-parallax-layer data-speed="-0.13" data-scroll-video="loop">
+          <source src="./assets/video/hero-kidney.mp4" type="video/mp4">
+        </video>
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>
       <div class="hero__content">
@@ -63,7 +65,7 @@
       <div class="hero__footer">
         <div class="hero__footer-note">
           <span class="rule"></span>
-          <span>Kidney health, translated.</span>
+          <span>Sức khỏe thận, diễn giải.</span>
         </div>
         <a class="scroll-cue" href="#hanh-trinh" aria-label="Cuộn xuống phần hành trình">
           <span>Cuộn để bắt đầu</span>
@@ -126,7 +128,11 @@
               <h3>Lọc sạch,<br><em>mà không ồn ào.</em></h3>
               <p>Khoảng một phần năm lượng máu được bơm mỗi phút đi qua thận. Chất cặn ở lại để thải ra; những gì cơ thể cần được giữ lại.</p>
             </div>
-            <div class="work-card__media"><img src="./assets/nephron-abstract.webp" width="1024" height="688" alt="" loading="lazy"></div>
+            <div class="work-card__media" aria-hidden="true">
+              <video autoplay muted loop playsinline preload="auto" poster="./assets/nephron-abstract.webp" data-scroll-video="scrub">
+                <source src="./assets/video/filtration-flow.mp4" type="video/mp4">
+              </video>
+            </div>
           </article>
           <article class="work-card work-card--paper" data-stack-card>
             <div class="work-card__top"><span>02 / 03</span><span>Cân bằng</span></div>
@@ -134,13 +140,23 @@
               <h3>Một biên độ<br><em>rất hẹp.</em></h3>
               <p>Nước, natri, kali và pH được giữ trong một vùng rất nhỏ. Khi thận suy yếu, cơ thể mất dần khả năng tự bù trừ.</p>
             </div>
-            <div class="work-card__metric"><span>Na⁺</span><span>K⁺</span><span>H₂O</span><span>pH</span></div>
+            <div class="work-card__media work-card__media--paper" aria-hidden="true">
+              <video autoplay muted loop playsinline preload="auto" poster="./assets/balance-electrolytes.webp" data-scroll-video="scrub">
+                <source src="./assets/video/balance-electrolytes.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="work-card__metric"><span>Na<sup>+</sup></span><span>K<sup>+</sup></span><span>H<sub>2</sub>O</span><span>pH</span></div>
           </article>
           <article class="work-card work-card--gold" data-stack-card>
             <div class="work-card__top"><span>03 / 03</span><span>Điều phối</span></div>
             <div class="work-card__body">
               <h3>Từ huyết áp<br><em>đến máu.</em></h3>
               <p>Thận tham gia điều hòa huyết áp, tạo tín hiệu cho tủy xương tạo máu và kích hoạt vitamin D. Một cơ quan, nhiều vai trò.</p>
+            </div>
+            <div class="work-card__media work-card__media--gold" aria-hidden="true">
+              <video autoplay muted loop playsinline preload="auto" poster="./assets/coordination-vessels.webp" data-scroll-video="scrub">
+                <source src="./assets/video/coordination-vessels.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="work-card__quote">“Một cơ quan,<br>nhiều vai trò.”</div>
           </article>
@@ -155,7 +171,7 @@
 
     <section class="quiet" id="tin-hieu" data-progress-scene aria-labelledby="quiet-title">
       <div class="quiet__sticky">
-        <div class="quiet__bg" data-progress-media aria-hidden="true"><img src="./assets/nephron-abstract.webp" width="1024" height="688" alt="" loading="lazy"></div>
+        <div class="quiet__bg" data-progress-media aria-hidden="true"><img src="./assets/quiet-glomerulus.webp" width="2688" height="1520" alt="" loading="lazy"></div>
         <div class="quiet__scrim" aria-hidden="true"></div>
         <div class="quiet__content">
           <p class="section-kicker light" data-progress-copy><span>04</span> Dấu hiệu</p>
@@ -228,7 +244,11 @@
           <p class="body-copy" data-reveal-item>Nếu bạn đã có bệnh thận, lượng nước, kali và các thực phẩm cần hạn chế phải được cá nhân hóa theo chỉ định — đừng áp dụng máy móc lời khuyên đại chúng.</p>
         </div>
         <figure class="ritual__media" data-reveal-item>
-          <div class="media-mask"><img src="./assets/ritual-water.webp" width="1168" height="880" alt="Ly nước trong, vải lanh và trái cây trên bàn đá xanh trong ánh sáng buổi sớm" data-parallax-layer data-speed="-0.08" loading="lazy"></div>
+          <div class="media-mask" aria-hidden="true">
+            <video autoplay muted loop playsinline preload="auto" poster="./assets/ritual-water.webp" width="960" height="720" data-parallax-layer data-speed="-0.08" data-scroll-video="loop">
+              <source src="./assets/video/ritual-water.mp4" type="video/mp4">
+            </video>
+          </div>
           <figcaption>Một khởi đầu nhỏ, lặp lại mỗi ngày.</figcaption>
         </figure>
       </div>
@@ -321,14 +341,14 @@
         </div>
         <div>
           <span class="footer__label">Đọc thêm</span>
-          <a href="https://www.kidneyfailurerisk.com/" target="_blank" rel="noopener">Kidney Failure Risk Equation ↗</a>
+          <a href="https://www.kidneyfailurerisk.com/" target="_blank" rel="noopener">Thang nguy cơ suy thận (KFRE) ↗</a>
           <a href="https://kdigo.org/" target="_blank" rel="noopener">KDIGO ↗</a>
-          <a href="https://www.kidney.org/" target="_blank" rel="noopener">National Kidney Foundation ↗</a>
+          <a href="https://www.kidney.org/" target="_blank" rel="noopener">Tổ chức Thận Quốc gia Hoa Kỳ ↗</a>
         </div>
       </div>
     </div>
     <div class="footer__bottom">
-      <span>NEPHRA — conceptual editorial landing page</span>
+      <span>NEPHRA — trang giới thiệu mang tính khái niệm</span>
       <span>Hình ảnh minh họa bằng AI · Nội dung chỉ mang tính giáo dục</span>
     </div>
   </footer>
