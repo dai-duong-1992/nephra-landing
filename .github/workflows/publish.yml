@@ -1,4 +1,4 @@
-name: Publish NEPHRA frame sequence
+name: Publish sharper NEPHRA frames
 on:
   push:
     branches: [main]
@@ -10,15 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Apply verified site update
+      - name: Apply verified WebP frame update
         run: |
-          curl -fsSL --max-time 120 'https://tmpfiles.org/dl/1798423670.4aad6eac4ca47065/wpAe8tKy9PPy/nephra-frames-delta.zip' -o "$RUNNER_TEMP/nephra.zip"
-          printf '%s  %s\n' '5362b94e141883908c2e4789d52e3ca9cc2f49165f399a0c67f83f36a2ecee32' "$RUNNER_TEMP/nephra.zip" | sha256sum -c -
-          unzip -o "$RUNNER_TEMP/nephra.zip" -d .
-          node --check main.js
+          curl -fsSL --max-time 120 'https://tmpfiles.org/dl/1798424110.723166009885b50b/wgA58YZJl7OW/nephra-sharp-delta.zip' -o "$RUNNER_TEMP/nephra.zip"
+          printf '%s  %s\n' 'fe87b455b605907a1c415c7c9957c1abfee5a282b694ed0899566056168ae3db' "$RUNNER_TEMP/nephra.zip" | sha256sum -c -
+          unzip -qo "$RUNNER_TEMP/nephra.zip" -d .
           node --check scroll-frames.js
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html styles.css main.js scroll-frames.js assets/frames-v1 scripts/build-frames.py
-          git diff --cached --quiet || git commit -m 'Render scroll scenes as indexed frame sequences'
+          git add index.html scroll-frames.js assets/frames-v2 scripts/build-frames.py
+          git diff --cached --quiet || git commit -m 'Use sharper original-source WebP scroll frames'
           git push
