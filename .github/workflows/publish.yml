@@ -1,33 +1,24 @@
-name: Publish NEPHRA preview
-
+name: Publish NEPHRA frame sequence
 on:
   push:
     branches: [main]
-    paths:
-      - '.github/workflows/publish.yml'
-  workflow_dispatch:
-
+    paths: ['.github/workflows/publish.yml']
 permissions:
   contents: write
-
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Download and unpack site bundle
+      - uses: actions/checkout@v4
+      - name: Apply verified site update
         run: |
-          curl -fsSL --max-time 120 -o /tmp/site.zip "https://tmpfiles.org/dl/1798422335.a5596fd1507bd356/wxAr8O6ebzCI/landing-nephra.zip"
-          unzip -q -o /tmp/site.zip -d /tmp/site
-          cp -R /tmp/site/landing-nephra/. .
-          rm -rf node_modules preview-desktop.png preview-mobile.png preview-card1.png preview-card2.png preview-card3.png preview-quiet.png preview-mobile-card2.png preview-mobile-card3.png video-masters
-
-      - name: Commit site
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "Refine Vietnamese typography, mobile contrast, scrub script" || echo "No changes to commit"
+          curl -fsSL --max-time 120 'https://tmpfiles.org/dl/1798423670.4aad6eac4ca47065/wpAe8tKy9PPy/nephra-frames-delta.zip' -o "$RUNNER_TEMP/nephra.zip"
+          printf '%s  %s\n' '5362b94e141883908c2e4789d52e3ca9cc2f49165f399a0c67f83f36a2ecee32' "$RUNNER_TEMP/nephra.zip" | sha256sum -c -
+          unzip -o "$RUNNER_TEMP/nephra.zip" -d .
+          node --check main.js
+          node --check scroll-frames.js
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html styles.css main.js scroll-frames.js assets/frames-v1 scripts/build-frames.py
+          git diff --cached --quiet || git commit -m 'Render scroll scenes as indexed frame sequences'
           git push
