@@ -21,7 +21,7 @@ Có thể mở trực tiếp `index.html` để xem nội dung tĩnh; tuy nhiên
 
 - Preloader tiến trình, hero video parallax + chữ reveal theo dòng.
 - Ticker chuyển động nhẹ; các section reveal theo từng từ và từng khối.
-- Sticky card stack 3 thẻ “Lọc / Cân bằng / Điều phối” — mỗi thẻ có video nền riêng, trên desktop video được scroll-scrub theo tiến độ cuộn; trên mobile tự động phát loop.
+- Sticky card stack 3 thẻ “Lọc / Cân bằng / Điều phối” — mỗi thẻ có video nền riêng; tất cả video được scroll-scrub frame-by-frame theo tiến độ cuộn (cuộn xuống tiến, cuộn lên lùi), trên cả desktop và mobile.
 - Pinned scene “Không phải lúc nào cũng có triệu chứng” với ảnh glomerulus riêng.
 - Bốn chỉ số: eGFR, ACR, huyết áp, đường huyết.
 - Section thói quen với video tĩnh vật; cảnh báo cá nhân hóa cho người đã có bệnh thận.
@@ -62,6 +62,7 @@ Video gốc chất lượng cao hơn được giữ ngoài site tại `video-mas
 index.html
 styles.css
 main.js
+STORYBOARD.md      # kịch bản video xuyên suốt + prompt + model đề xuất
 preview-desktop.png
 preview-mobile.png
 preview-card1.png

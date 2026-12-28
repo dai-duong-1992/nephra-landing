@@ -369,11 +369,9 @@
       return;
     }
 
-    const isDesktop = window.matchMedia("(min-width: 801px)").matches;
-
     videos.forEach((video) => {
       const wantsScrub = video.dataset.scrollVideo === "scrub";
-      if (wantsScrub && hasGsap && isDesktop) {
+      if (wantsScrub && hasGsap) {
         window.gsap.registerPlugin(window.ScrollTrigger);
         video.pause();
         let raf = 0;
@@ -392,8 +390,8 @@
         const scope = video.closest("[data-video-scope]") || video.closest("article, section") || video;
         window.ScrollTrigger.create({
           trigger: scope,
-          start: "top bottom",
-          end: "bottom top",
+          start: video.dataset.videoStart || "top bottom",
+          end: video.dataset.videoEnd || "bottom top",
           scrub: true,
           onUpdate: (self) => setTime(self.progress),
           invalidateOnRefresh: true,
