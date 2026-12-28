@@ -1,7 +1,7 @@
 (() => {
   'use strict';
-  const PER_SHEET = 8, COLS = 4, WINDOW = 4, MAX_IN_FLIGHT = 3;
-  const assets = new URL('./assets/frames-v1/', document.currentScript.src);
+  const PER_SHEET = 4, COLS = 2, WINDOW = 2, MAX_IN_FLIGHT = 3;
+  const assets = new URL('./assets/frames-v2/', document.currentScript.src);
   async function boot() {
     if (!window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
     const nodes = [...document.querySelectorAll('[data-frame-sequence]')];
