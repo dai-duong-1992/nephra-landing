@@ -282,7 +282,7 @@
   function initHeroMotion() {
     if (!hasGsap || reduceMotion) return;
     const tl = window.gsap.timeline({ defaults: { ease: "power4.out" } });
-    tl.fromTo(".hero__media video, .hero__media img", { scale: 1.08 }, { scale: 1, duration: 2.2, ease: "power2.out" }, 0)
+    tl.fromTo(".hero__media .frame-sequence", { scale: 1.08 }, { scale: 1, duration: 2.2, ease: "power2.out" }, 0)
       .fromTo(
         ".hero__title .line > span",
         { yPercent: 116 },
@@ -344,93 +344,7 @@
     window.setTimeout(finish, 4200);
   }
 
-  function initVideoPlayback() {
-    const videos = $$("video[data-scroll-video]");
-    if (!videos.length) return;
-
-    videos.forEach((video) => {
-      video.muted = true;
-      video.playsInline = true;
-      video.setAttribute("muted", "");
-      video.setAttribute("playsinline", "");
-      video.setAttribute("webkit-playsinline", "");
-    });
-
-    if (reduceMotion) {
-      videos.forEach((video) => {
-        video.removeAttribute("autoplay");
-        video.pause();
-        try {
-          video.currentTime = 0;
-        } catch (error) {
-          /* keep the poster visible */
-        }
-      });
-      return;
-    }
-
-    videos.forEach((video) => {
-      const wantsScrub = video.dataset.scrollVideo === "scrub";
-      if (wantsScrub && hasGsap) {
-        window.gsap.registerPlugin(window.ScrollTrigger);
-        video.pause();
-        let raf = 0;
-        const setTime = (progress) => {
-          const duration = video.duration;
-          if (!Number.isFinite(duration) || duration <= 0) return;
-          const target = Math.max(0, Math.min(1, progress)) * Math.max(0, duration - 0.06);
-          if (Math.abs(video.currentTime - target) < 0.015) return;
-          if (raf) window.cancelAnimationFrame(raf);
-          raf = window.requestAnimationFrame(() => {
-            raf = 0;
-            if (!video.paused) video.pause();
-            video.currentTime = target;
-          });
-        };
-        const scope = video.closest("[data-video-scope]") || video.closest("article, section") || video;
-        window.ScrollTrigger.create({
-          trigger: scope,
-          start: video.dataset.videoStart || "top bottom",
-          end: video.dataset.videoEnd || "bottom top",
-          scrub: true,
-          onUpdate: (self) => setTime(self.progress),
-          invalidateOnRefresh: true,
-        });
-        video.addEventListener(
-          "loadedmetadata",
-          () => {
-            video.pause();
-            setTime(0);
-          },
-          { once: true }
-        );
-        return;
-      }
-
-      const play = () => {
-        const promise = video.play();
-        if (promise && typeof promise.catch === "function") promise.catch(() => {});
-      };
-      if (video.readyState >= 2) play();
-      else video.addEventListener("loadeddata", play, { once: true });
-
-      if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) play();
-              else video.pause();
-            });
-          },
-          { rootMargin: "25% 0px" }
-        );
-        io.observe(video);
-      }
-    });
-  }
-
   function initMotion() {
-    initVideoPlayback();
     if (!hasGsap || reduceMotion) return;
     window.gsap.registerPlugin(window.ScrollTrigger);
     initSmoothScroll();
