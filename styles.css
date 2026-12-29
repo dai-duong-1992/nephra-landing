@@ -2264,3 +2264,46 @@ html { color-scheme: dark; scroll-padding-top: 5.25rem; }
   .hero__actions .text-link { min-height: 44px; }
   .risk-panel__footer { flex-wrap: wrap; }
 }
+
+/* Keep the reading layer independent of the animated illustration. */
+.quiet__columns .lede { color: #e3dbcf; }
+.quiet__signals {
+  padding: clamp(18px, 2vw, 29px);
+  border-color: #506252;
+  background: #10251e;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.signals-title { font-size: 14px; letter-spacing: .1em; }
+.quiet__signals li { font-size: 17px; line-height: 1.5; color: #f3eee5; }
+.quiet__signals li:last-child { border-bottom: 0; padding-bottom: 0; }
+@media (min-width: 801px) and (max-height: 800px) {
+  .quiet__content .display-xl { font-size: clamp(3rem, min(6.6vw, 12vh), 6.7rem); }
+  .quiet__sticky { padding-block: 84px 40px; }
+}
+
+/* Mobile typography floor: reflow labels instead of scaling them down. */
+@media (max-width: 800px) {
+  :is(.skip-link, .brand__name, .header-cta, .eyebrow, .button, .text-link,
+      .scroll-cue, .hero__footer-meta, .hero__footer-note, .chapter-index__label,
+      .chapter-index a, .chapter-index a span, .section-kicker, .stat__label,
+      .footnote, .work-card__top, .indicator-card__top, .indicator-card__tag,
+      .ritual__media figcaption, .assessment__note p, .assessment__note .note-mark,
+      .field__label, .field__label small, .field__range, .field__range i,
+      .risk-result__eyebrow, .risk-result__score, .footer__label, .footer__links a,
+      .footer__bottom, .work__aside p) { font-size: 14px; letter-spacing: .045em; }
+  .scroll-cue > span { font-size: inherit; }
+  .stat__number > span { font-size: max(.16em, 14px); }
+  .work-card__body p, .ritual__list > div > span, .questions__list li > span,
+  .risk-result__copy p, .footer__brand p { font-size: 14px; }
+  .quiet__signals li { font-size: 16px; }
+  .field__label, .footer__bottom { flex-wrap: wrap; }
+  .footer__links > div { min-width: 0; }
+  .footer__links a { overflow-wrap: anywhere; }
+}
+@media (max-width: 420px) {
+  .site-header { gap: .6rem; }
+  .header-cta { text-align: right; }
+  .hero__actions { gap: .35rem .85rem; }
+  .work-card__top, .indicator-card__top { flex-wrap: wrap; }
+}

@@ -248,7 +248,6 @@
     const scene = $("[data-progress-scene]");
     if (!scene) return;
     const media = $("[data-progress-media]", scene);
-    const copy = $$("[data-progress-copy]:not(a)", scene);
     if (!media) return;
 
     window.gsap.timeline({
@@ -259,8 +258,7 @@
         scrub: 1.1,
       },
     })
-      .fromTo(media, { scale: 1.08 }, { scale: 1, ease: "none" }, 0)
-      .fromTo(copy, { autoAlpha: 0, y: 38 }, { autoAlpha: 1, y: 0, stagger: 0.14, ease: "none" }, 0.15);
+      .fromTo(media, { scale: 1.08 }, { scale: 1, ease: "none" }, 0);
   }
 
   function initFooterReveal() {
