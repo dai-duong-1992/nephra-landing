@@ -2,26 +2,18 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071a15">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061712">
   <meta name="description" content="NEPHRA — một ấn phẩm giáo dục sức khỏe thận: hiểu điều thận làm, đọc chỉ số của bạn và chuẩn bị câu hỏi cho bác sĩ.">
-  <title>NEPHRA — Hiểu thận. Trước khi triệu chứng lên tiếng.</title>
+  <title>NEPHRA — Hiểu thận. Lắng nghe từ sớm.</title>
   <link rel="preload" href="./assets/hero-kidney.webp" as="image" type="image/webp">
+  <link rel="preload" href="./assets/fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/playfair-display-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
-  <link rel="stylesheet" href="./styles.css?v=frames1">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="./styles.css?v=editorial3">
 </head>
 <body>
-  <a class="skip-link" href="#main">Bỏ qua phần mở đầu</a>
-
-  <div class="preloader" data-preloader aria-hidden="true">
-    <div class="preloader__inner">
-      <div class="preloader__brand">NEPHRA</div>
-      <div class="preloader__note">Sức khỏe thận, kể có chủ đích</div>
-      <div class="preloader__track"><span class="preloader__bar" data-preloader-bar></span></div>
-      <div class="preloader__count">00</div>
-    </div>
-  </div>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
 
   <div class="grain" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
@@ -29,7 +21,7 @@
   <header class="site-header" data-header>
     <a class="brand" href="#top" aria-label="NEPHRA — về đầu trang">
       <span class="brand__mark" aria-hidden="true">N</span>
-      <span class="brand__name">NEPHRA</span>
+      <span class="brand__name" translate="no">NEPHRA</span>
     </a>
     <nav class="site-nav" aria-label="Điều hướng chính">
       <a href="#hanh-trinh">Hành trình</a>
@@ -37,27 +29,26 @@
       <a href="#tin-hieu">Tín hiệu</a>
       <a href="#chi-so">Chỉ số</a>
     </nav>
-    <a class="header-cta" href="#danh-gia">Kiểm tra nguy cơ <span aria-hidden="true">↘</span></a>
+    <a class="header-cta" href="#danh-gia">Chuẩn bị đi khám <span aria-hidden="true">↘</span></a>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero" id="top" data-parallax-section aria-labelledby="hero-title">
       <div class="hero__media" aria-hidden="true">
-        <div class="frame-sequence" data-frame-sequence="hero-kidney" data-parallax-layer data-speed="-0.13" data-video-start="top top" data-video-end="bottom top"><img src="./assets/hero-kidney.webp" alt="" fetchpriority="high"><canvas hidden></canvas></div>
+        <div class="frame-sequence" data-frame-sequence="hero-kidney" data-parallax-layer data-speed="-0.13" data-video-start="top top" data-video-end="bottom top"><img src="./assets/hero-kidney.webp" width="2688" height="1520" alt="" fetchpriority="high"><canvas hidden></canvas></div>
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>
       <div class="hero__content">
-        <p class="eyebrow hero__eyebrow"><span>01</span> Sức khỏe thận, kể có chủ đích</p>
+        <p class="eyebrow hero__eyebrow"><span>01</span> Ấn phẩm giáo dục sức khỏe</p>
         <h1 class="hero__title" id="hero-title">
           <span class="line"><span>Hiểu thận.</span></span>
-          <span class="line"><span>Trước khi</span></span>
-          <span class="line"><span><em>triệu chứng</em></span></span>
-          <span class="line"><span>lên tiếng.</span></span>
+          <span class="line"><span>Lắng nghe</span></span>
+          <span class="line"><span><em>từ sớm.</em></span></span>
         </h1>
-        <p class="hero__lede">Một cách nhìn bình tĩnh, rõ ràng về sức khỏe thận — từ những chỉ số rất nhỏ đến những quyết định lớn hơn mỗi ngày.</p>
+        <p class="hero__lede">Theo dấu một giọt nước qua thận, tìm hiểu các chỉ số xét nghiệm và chuẩn bị điều bạn muốn hỏi bác sĩ.</p>
         <div class="hero__actions">
-          <a class="button button--gold" href="#danh-gia">Kiểm tra nguy cơ <span aria-hidden="true">↘</span></a>
-          <a class="text-link text-link--light" href="#hanh-trinh">Bắt đầu hành trình <span aria-hidden="true">↓</span></a>
+          <a class="button button--gold" href="#hanh-trinh">Bắt đầu hành trình <span aria-hidden="true">↓</span></a>
+          <a class="text-link text-link--light" href="#chi-so">Đọc các chỉ số <span aria-hidden="true">↘</span></a>
         </div>
       </div>
       <div class="hero__footer">
@@ -73,12 +64,15 @@
       </div>
     </section>
 
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker__track">
-        <span>eGFR</span><i>✦</i><span>ACR</span><i>✦</i><span>Huyết áp</span><i>✦</i><span>Đường huyết</span><i>✦</i><span>Nước</span><i>✦</i><span>Giấc ngủ</span><i>✦</i><span>Thuốc</span><i>✦</i><span>Tầm soát</span><i>✦</i>
-        <span>eGFR</span><i>✦</i><span>ACR</span><i>✦</i><span>Huyết áp</span><i>✦</i><span>Đường huyết</span><i>✦</i><span>Nước</span><i>✦</i><span>Giấc ngủ</span><i>✦</i><span>Thuốc</span><i>✦</i><span>Tầm soát</span><i>✦</i>
-      </div>
-    </div>
+    <nav class="chapter-index" aria-label="Các chương của NEPHRA">
+      <p class="chapter-index__label">Mục lục</p>
+      <ol>
+        <li><a href="#dieu-than"><span aria-hidden="true">01</span> Thận làm gì <b aria-hidden="true">↘</b></a></li>
+        <li><a href="#tin-hieu"><span aria-hidden="true">02</span> Dấu hiệu <b aria-hidden="true">↘</b></a></li>
+        <li><a href="#chi-so"><span aria-hidden="true">03</span> Đọc chỉ số <b aria-hidden="true">↘</b></a></li>
+        <li><a href="#cau-hoi"><span aria-hidden="true">04</span> Hỏi bác sĩ <b aria-hidden="true">↘</b></a></li>
+      </ol>
+    </nav>
 
     <section class="intro section" id="hanh-trinh" aria-labelledby="intro-title">
       <div class="section-grid">
@@ -127,7 +121,7 @@
               <p>Khoảng một phần năm lượng máu được bơm mỗi phút đi qua thận. Chất cặn ở lại để thải ra; những gì cơ thể cần được giữ lại.</p>
             </div>
             <div class="work-card__media" aria-hidden="true">
-              <div class="frame-sequence" data-frame-sequence="filtration-flow" ><img src="./assets/nephron-abstract.webp" alt="" loading="lazy"><canvas hidden></canvas></div>
+              <div class="frame-sequence" data-frame-sequence="filtration-flow" ><img src="./assets/nephron-abstract.webp" width="1024" height="688" alt="" loading="lazy" decoding="async"><canvas hidden></canvas></div>
             </div>
           </article>
           <article class="work-card work-card--paper" data-stack-card>
@@ -137,7 +131,7 @@
               <p>Nước, natri, kali và pH được giữ trong một vùng rất nhỏ. Khi thận suy yếu, cơ thể mất dần khả năng tự bù trừ.</p>
             </div>
             <div class="work-card__media work-card__media--paper" aria-hidden="true">
-              <div class="frame-sequence" data-frame-sequence="balance-electrolytes" ><img src="./assets/balance-electrolytes.webp" alt="" loading="lazy"><canvas hidden></canvas></div>
+              <div class="frame-sequence" data-frame-sequence="balance-electrolytes" ><img src="./assets/balance-electrolytes.webp" width="2336" height="1744" alt="" loading="lazy" decoding="async"><canvas hidden></canvas></div>
             </div>
             <div class="work-card__metric"><span>Na<sup>+</sup></span><span>K<sup>+</sup></span><span>H<sub>2</sub>O</span><span>pH</span></div>
           </article>
@@ -148,7 +142,7 @@
               <p>Thận tham gia điều hòa huyết áp, tạo tín hiệu cho tủy xương tạo máu và kích hoạt vitamin D. Một cơ quan, nhiều vai trò.</p>
             </div>
             <div class="work-card__media work-card__media--gold" aria-hidden="true">
-              <div class="frame-sequence" data-frame-sequence="coordination-vessels" ><img src="./assets/coordination-vessels.webp" alt="" loading="lazy"><canvas hidden></canvas></div>
+              <div class="frame-sequence" data-frame-sequence="coordination-vessels" ><img src="./assets/coordination-vessels.webp" width="2336" height="1744" alt="" loading="lazy" decoding="async"><canvas hidden></canvas></div>
             </div>
             <div class="work-card__quote">“Một cơ quan,<br>nhiều vai trò.”</div>
           </article>
@@ -163,7 +157,7 @@
 
     <section class="quiet" id="tin-hieu" data-progress-scene aria-labelledby="quiet-title">
       <div class="quiet__sticky">
-        <div class="quiet__bg" data-progress-media aria-hidden="true"><img src="./assets/quiet-glomerulus.webp" width="2688" height="1520" alt="" loading="lazy"></div>
+        <div class="quiet__bg" data-progress-media aria-hidden="true"><img src="./assets/quiet-glomerulus.webp" width="2688" height="1520" alt="" loading="lazy" decoding="async"></div>
         <div class="quiet__scrim" aria-hidden="true"></div>
         <div class="quiet__content">
           <p class="section-kicker light" data-progress-copy><span>04</span> Dấu hiệu</p>
@@ -237,7 +231,7 @@
         </div>
         <figure class="ritual__media" data-reveal-item>
           <div class="media-mask" aria-hidden="true">
-            <div class="frame-sequence" data-frame-sequence="ritual-water" data-parallax-layer data-speed="-0.08"><img src="./assets/ritual-water.webp" alt="" loading="lazy"><canvas hidden></canvas></div>
+            <div class="frame-sequence" data-frame-sequence="ritual-water" data-parallax-layer data-speed="-0.08"><img src="./assets/ritual-water.webp" width="1168" height="880" alt="" loading="lazy" decoding="async"><canvas hidden></canvas></div>
           </div>
           <figcaption>Một khởi đầu nhỏ, lặp lại mỗi ngày.</figcaption>
         </figure>
@@ -248,41 +242,43 @@
       <div class="assessment__grid">
         <div class="assessment__copy">
           <p class="section-kicker light" data-reveal-item><span>07</span> Bản đồ ưu tiên</p>
-          <h2 class="display-xl" id="assessment-title" data-reveal-item>Một bức tranh rõ hơn,<br><em>trong 60 giây.</em></h2>
-          <p class="lede lede--light" data-split-reveal>Không phải chẩn đoán. Đây là cách sắp xếp vài thông tin quen thuộc để bạn biết điều gì nên hỏi bác sĩ tiếp theo.</p>
+          <h2 class="display-xl" id="assessment-title" data-reveal-item>Biết hỏi gì<br><em>khi đi khám.</em></h2>
+          <p class="lede lede--light" data-split-reveal>Thử thay đổi các giá trị minh họa, rồi chọn câu hỏi phù hợp để mang đến buổi khám.</p>
           <div class="assessment__note" data-reveal-item>
-            <span class="note-mark">i</span>
+            <span class="note-mark" aria-hidden="true">i</span>
             <p>Điểm ưu tiên dưới đây là thang giáo dục đơn giản, <strong>không phải công thức KFRE</strong> và không thay thế đánh giá y khoa. Đừng dùng nó để tự chẩn đoán hay tự kê đơn.</p>
           </div>
         </div>
 
         <div class="risk-panel" data-reveal-item>
-          <form class="risk-form" id="riskForm" novalidate>
+          <p class="risk-panel__hint" id="riskHint">Các giá trị ban đầu là ví dụ. Bảng này không gửi hoặc lưu dữ liệu bạn nhập.</p>
+          <noscript><p class="risk-panel__hint">Cần bật JavaScript để dùng bảng tương tác. Bạn vẫn có thể <a class="text-link text-link--light" href="#cau-hoi">xem câu hỏi cho bác sĩ</a>.</p></noscript>
+          <form class="risk-form" id="riskForm" autocomplete="off" aria-describedby="riskHint" hidden>
             <div class="risk-form__row risk-form__row--split">
               <label class="field">
-                <span class="field__label">Tuổi <output id="ageOut" for="age">58</output></span>
-                <input id="age" name="age" type="range" min="18" max="90" value="58" step="1">
+                <span class="field__label">Tuổi <span id="ageOut" class="field__value" aria-hidden="true">58</span></span>
+                <input id="age" name="age" type="range" autocomplete="off" min="18" max="90" value="58" step="1">
                 <span class="field__range"><i>18</i><i>90</i></span>
               </label>
               <label class="field">
-                <span class="field__label">Huyết áp tâm thu <output id="sbpOut" for="sbp">128</output><small>mmHg</small></span>
-                <input id="sbp" name="sbp" type="range" min="90" max="180" value="128" step="1">
+                <span class="field__label">Huyết áp tâm thu <span id="sbpOut" class="field__value" aria-hidden="true">128</span><small>mmHg</small></span>
+                <input id="sbp" name="sbp" type="range" autocomplete="off" min="90" max="180" value="128" step="1">
                 <span class="field__range"><i>90</i><i>180</i></span>
               </label>
             </div>
             <label class="field">
-              <span class="field__label"><span class="case">eGFR</span> <output id="egfrOut" for="egfr">72</output><small>mL/phút/1,73m²</small></span>
-              <input id="egfr" name="egfr" type="range" min="15" max="120" value="72" step="1">
+              <span class="field__label"><span class="case">eGFR</span> <span id="egfrOut" class="field__value" aria-hidden="true">72</span><small>mL/phút/1,73&nbsp;m²</small></span>
+              <input id="egfr" name="egfr" type="range" autocomplete="off" min="15" max="120" value="72" step="1">
               <span class="field__range"><i>15</i><i>120</i></span>
             </label>
             <label class="field">
-              <span class="field__label">ACR <output id="acrOut" for="acr">12</output><small>mg/mmol</small></span>
-              <input id="acr" name="acr" type="range" min="0" max="300" value="12" step="1">
+              <span class="field__label">ACR <span id="acrOut" class="field__value" aria-hidden="true">12</span><small>mg/mmol</small></span>
+              <input id="acr" name="acr" type="range" autocomplete="off" min="0" max="300" value="12" step="1">
               <span class="field__range"><i>0</i><i>300</i></span>
             </label>
           </form>
 
-          <div class="risk-result" id="riskResult" role="status" aria-live="polite" data-level="medium">
+          <div class="risk-result" id="riskResult" data-level="medium" hidden>
             <div class="risk-ring" aria-hidden="true"><span></span></div>
             <div class="risk-result__copy">
               <span class="risk-result__eyebrow">Mức ưu tiên trao đổi</span>
@@ -291,9 +287,10 @@
               <span class="risk-result__score">Điểm giáo dục <b id="riskScore">3</b>/10</span>
             </div>
           </div>
-          <div class="risk-panel__footer">
-            <span>Chỉ dùng để chuẩn bị câu hỏi.</span>
-            <button class="button button--line" type="button" id="riskReset">Đặt lại</button>
+          <p class="visually-hidden" id="riskStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+          <div class="risk-panel__footer" hidden>
+            <a class="text-link text-link--light" href="#cau-hoi">Xem câu hỏi gợi ý <span aria-hidden="true">↘</span></a>
+            <button class="button button--line" type="button" id="riskReset">Đặt lại ví dụ</button>
           </div>
         </div>
       </div>
@@ -318,7 +315,7 @@
     <div class="footer__content">
       <div class="footer__brand">
         <span class="brand__mark" aria-hidden="true">N</span>
-        <span class="brand__name">NEPHRA</span>
+        <span class="brand__name" translate="no">NEPHRA</span>
         <p>Một ấn phẩm giáo dục sức khỏe thận, được thiết kế để mở ra cuộc trò chuyện — không phải để thay thế bác sĩ.</p>
       </div>
       <div class="footer__links">
@@ -327,7 +324,7 @@
           <a href="#hanh-trinh">Hành trình</a>
           <a href="#dieu-than">Điều thận làm</a>
           <a href="#chi-so">Chỉ số</a>
-          <a href="#danh-gia">Kiểm tra nguy cơ</a>
+          <a href="#danh-gia">Chuẩn bị đi khám</a>
         </div>
         <div>
           <span class="footer__label">Đọc thêm</span>
@@ -343,20 +340,10 @@
     </div>
   </footer>
 
-  <script src="./assets/vendor/gsap.min.js"></script>
-  <script src="./assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="./assets/vendor/lenis.min.js"></script>
-  <script src="./main.js?v=frames1"></script>
-  <script src="./scroll-frames.js?v=frames2"></script>
-  <script>
-    // Safety net: never leave the preloader covering the page if a vendor file fails.
-    window.setTimeout(function () {
-      var preloader = document.querySelector("[data-preloader]");
-      if (preloader) {
-        preloader.remove();
-        document.body.classList.remove("is-loading");
-      }
-    }, 5000);
-  </script>
+  <script defer src="./assets/vendor/gsap.min.js"></script>
+  <script defer src="./assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="./assets/vendor/lenis.min.js"></script>
+  <script defer src="./main.js?v=editorial3"></script>
+  <script defer src="./scroll-frames.js?v=frames2"></script>
 </body>
 </html>

@@ -25,6 +25,8 @@
     const message = $("#riskMessage");
     const scoreOut = $("#riskScore");
     const reset = $("#riskReset");
+    const status = $("#riskStatus");
+    const number = new Intl.NumberFormat("vi-VN");
     if (!result || !label || !message || !scoreOut) return;
 
     const messages = {
@@ -47,7 +49,7 @@
 
       Object.keys(fields).forEach((key) => {
         const field = fields[key];
-        if (field.input && field.out) field.out.textContent = String(field.input.value);
+        if (field.input && field.out) field.out.textContent = number.format(Number(field.input.value));
       });
 
       const ageScore = age < 65 ? 0 : age < 75 ? 1 : 2;
@@ -62,28 +64,35 @@
       result.style.setProperty("--progress", String(score / 10));
       label.textContent = labels[level];
       message.textContent = messages[level];
-      scoreOut.textContent = String(score);
+      scoreOut.textContent = number.format(score);
     }
 
-    Object.values(fields).forEach((field) => {
-      if (field.input) field.input.addEventListener("input", calculate);
+    function announce() {
+      if (status) status.textContent = `Ví dụ: mức ưu tiên ${label.textContent.toLowerCase()}, ${scoreOut.textContent} trên 10.`;
+    }
+
+    form.addEventListener("submit", (event) => event.preventDefault());
+    Object.values(fields).forEach(({ input }) => {
+      input.addEventListener("input", calculate);
+      input.addEventListener("change", announce);
     });
 
     if (reset) {
       reset.addEventListener("click", () => {
         form.reset();
         calculate();
+        announce();
       });
     }
 
     calculate();
+    form.hidden = result.hidden = reset.parentElement.hidden = false;
   }
 
   /* ------------------------------------------------------------------
      Smooth scroll + GSAP motion
      ------------------------------------------------------------------ */
   let lenis = null;
-  let revealHero = () => {};
 
   function initSmoothScroll() {
     if (!hasGsap || reduceMotion || typeof window.Lenis === "undefined") return;
@@ -102,37 +111,29 @@
   }
 
   function initAnchorLinks() {
-    $$('a[href^="#"]').forEach((link) => {
-      link.addEventListener("click", (event) => {
-        const hash = link.getAttribute("href");
-        if (!hash || hash === "#") return;
-        const target = document.querySelector(hash);
-        if (!target) return;
-        event.preventDefault();
-        if (lenis) {
-          lenis.scrollTo(target, { duration: 1.4 });
-        } else {
-          target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-        }
-      });
-    });
+    // Keep native hash navigation, history, focus and modified clicks.
+    window.addEventListener("hashchange", () => lenis?.resize());
   }
 
   function initHeaderAndProgress() {
     const header = $("[data-header]");
     const progress = $("[data-scroll-progress]");
 
+    let frame = 0;
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     const update = () => {
-      if (header) header.classList.toggle("is-scrolled", window.scrollY > 36);
+      frame = 0;
+      const y = window.scrollY;
+      const max = doc.scrollHeight - window.innerHeight;
+      if (header) header.classList.toggle("is-scrolled", y > 36);
       if (progress) {
-        const max = doc.scrollHeight - window.innerHeight;
-        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
         progress.style.transform = `scaleX(${ratio})`;
       }
     };
 
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
     update();
   }
 
@@ -168,11 +169,10 @@
       if (!words.length) return;
       window.gsap.fromTo(
         words,
-        { yPercent: 110, autoAlpha: 0, filter: "blur(8px)" },
+        { yPercent: 110, autoAlpha: 0 },
         {
           yPercent: 0,
           autoAlpha: 1,
-          filter: "blur(0px)",
           duration: 0.85,
           ease: "power4.out",
           stagger: 0.025,
@@ -185,13 +185,13 @@
   function initSectionReveals() {
     if (!hasGsap || reduceMotion) return;
     $$("[data-reveal-item]").forEach((element) => {
+      if (element.matches("a, button") || element.querySelector("a, button, input")) return;
       window.gsap.fromTo(
         element,
-        { y: 34, autoAlpha: 0, filter: "blur(7px)" },
+        { y: 34, autoAlpha: 0 },
         {
           y: 0,
           autoAlpha: 1,
-          filter: "blur(0px)",
           duration: 0.95,
           ease: "power4.out",
           scrollTrigger: { trigger: element, start: "top 87%", once: true },
@@ -248,7 +248,7 @@
     const scene = $("[data-progress-scene]");
     if (!scene) return;
     const media = $("[data-progress-media]", scene);
-    const copy = $$("[data-progress-copy]", scene);
+    const copy = $$("[data-progress-copy]:not(a)", scene);
     if (!media) return;
 
     window.gsap.timeline({
@@ -280,68 +280,10 @@
   }
 
   function initHeroMotion() {
-    if (!hasGsap || reduceMotion) return;
-    const tl = window.gsap.timeline({ defaults: { ease: "power4.out" } });
-    tl.fromTo(".hero__media .frame-sequence", { scale: 1.08 }, { scale: 1, duration: 2.2, ease: "power2.out" }, 0)
-      .fromTo(
-        ".hero__title .line > span",
-        { yPercent: 116 },
-        { yPercent: 0, duration: 1.08, stagger: 0.095 },
-        0.12
-      )
-      .fromTo(
-        [".hero__eyebrow", ".hero__lede", ".hero__actions", ".hero__footer"],
-        { autoAlpha: 0, y: 18 },
-        { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.07 },
-        0.55
-      );
-  }
-
-  function initPreloader() {
-    const preloader = $("[data-preloader]");
-    if (!preloader) {
-      revealHero();
-      return;
-    }
-
-    if (!hasGsap || reduceMotion) {
-      preloader.remove();
-      document.body.classList.remove("is-loading");
-      revealHero();
-      return;
-    }
-
-    const bar = $("[data-preloader-bar]", preloader);
-    const count = $(".preloader__count", preloader);
-    const tick = { value: 0 };
-    let finished = false;
-
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      preloader.remove();
-      document.body.classList.remove("is-loading");
-      revealHero();
-    };
-
-    const tl = window.gsap.timeline({ onComplete: finish });
-    tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 1.12, ease: "power2.inOut" }, 0)
-      .to(
-        tick,
-        {
-          value: 100,
-          duration: 1.12,
-          ease: "power2.inOut",
-          onUpdate: () => {
-            if (count) count.textContent = String(Math.round(tick.value)).padStart(2, "0");
-          },
-        },
-        0
-      )
-      .to(preloader, { yPercent: -100, duration: 0.82, ease: "power4.inOut" }, "+=0.12");
-
-    // Never leave the page covered if a font/image stalls or an animation is interrupted.
-    window.setTimeout(finish, 4200);
+    if (!hasGsap || reduceMotion || window.location.hash) return;
+    window.gsap.fromTo(".hero__title .line > span",
+      { yPercent: 12, opacity: 0.72 },
+      { yPercent: 0, opacity: 1, duration: 0.75, stagger: 0.07, ease: "power3.out" });
   }
 
   function initMotion() {
@@ -362,22 +304,11 @@
   }
 
   function boot() {
-    document.body.classList.add("is-loading");
     initRiskMap();
     initHeaderAndProgress();
     initAnchorLinks();
-
-    revealHero = initHeroMotion;
-    if (!hasGsap || reduceMotion) {
-      // Nothing to animate: show content immediately and make anchors native.
-      document.body.classList.remove("is-loading");
-      initMotion();
-      initPreloader();
-      return;
-    }
-
     initMotion();
-    initPreloader();
+    initHeroMotion();
   }
 
   if (document.readyState === "loading") {

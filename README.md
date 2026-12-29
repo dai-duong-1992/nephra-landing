@@ -19,8 +19,10 @@ Có thể mở trực tiếp `index.html` để xem nội dung tĩnh; tuy nhiên
 
 ## Nội dung & tính năng
 
-- Preloader tiến trình, hero video parallax + chữ reveal theo dòng.
-- Ticker chuyển động nhẹ; các section reveal theo từng từ và từng khối.
+- Hero hiển thị ngay: giữ parallax, chữ reveal nhẹ và canvas cuộn hai chiều; mục lục 4 chương thay ticker tự chạy.
+- Điều hướng giữ URL hash và hỗ trợ bàn phím. Bảng tương tác có giá trị minh họa, không gửi dữ liệu; câu hỏi cho bác sĩ vẫn đọc được khi tắt JavaScript.
+- Xem `REVIEW.md` để đối chiếu cải tiến và phạm vi QA.
+- Các section reveal theo từng từ và từng khối; chuyển động dùng transform/opacity.
 - Sticky card stack 3 thẻ “Lọc / Cân bằng / Điều phối” — mỗi thẻ có video nền riêng; tất cả video được scroll-scrub frame-by-frame theo tiến độ cuộn (cuộn xuống tiến, cuộn lên lùi), trên cả desktop và mobile.
 - Pinned scene “Không phải lúc nào cũng có triệu chứng” với ảnh glomerulus riêng.
 - Bốn chỉ số: eGFR, ACR, huyết áp, đường huyết.
